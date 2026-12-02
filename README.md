@@ -122,8 +122,6 @@ python3 vision/inspector.py
 # terminal 3 — start the virtual HMI
 python3 hmi/panel.py
 
-# or, all at once:
-./run.sh
 ```
 
 ### Analyse Metrics
@@ -131,17 +129,7 @@ python3 hmi/panel.py
 ```bash
 # after a run, compute cycle time, reject %, fault %, uptime, throughput, MTBF
 python3 scripts/analyse_metrics.py
-# saves logs/metrics_trend.png
-```
-
-### Run Tests
-
-```bash
-cd controller/build
-ctest --output-on-failure
-
-# python-side tests
-pytest vision/tests
+# saves logs/metrics.png
 ```
 
 ---
