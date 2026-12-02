@@ -34,13 +34,9 @@ module is a supporting piece, not the center of the project.
 A Tkinter operator panel polling the controller's Modbus registers: live state, counts,
 mode selection, manual jog, and e-stop.
 
-### [Phase 6 — Manufacturing Metrics &amp; Logging](phase6-metrics/notes.md)
+### [Phase 6 — Manufacturing Metrics and Logging](phase6-metrics/notes.md)
 Turning a raw per-cycle log into real manufacturing KPIs: cycle time, reject %, fault %,
 uptime, throughput, and MTBF.
-
-### [Phase 7 — Testing &amp; Packaging](phase7-testing/notes.md)
-GoogleTest coverage for the FSM and safety logic, pytest for the vision module, and how
-everything runs together.
 
 ---
 
