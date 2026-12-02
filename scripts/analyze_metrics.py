@@ -1,6 +1,8 @@
 import numpy as np
 import pandas as pd
 import sys
+import matplotlib.pyplot as plt
+from pathlib import Path
 
 def fmt_seconds(values):
     if len(values) == 0:
@@ -67,3 +69,42 @@ print(f"Fault % of time: {fault_pct_time:.1%}")
 print(f"Throughput: {throughput:.1f} cycles/hr")
 print(f"Mean cycle time: {mean_cycle_time:.1f}s")
 print(f"MTBF: {fmt_seconds(fault_gaps)}")
+
+uptime = 1 - fault_pct_time
+print(f"Uptime: {uptime:.1%}")
+
+# ---- charts ----
+t0 = df["timestamp"].min()
+t_end = df["timestamp"].max()
+
+def minutes(t):
+    return (t - t0) / 60
+
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
+
+# 1) rolling reject rate
+window = min(10, len(cycles))
+rolling_reject = cycles["defective"].rolling(window=window).mean() * 100
+ax1.plot(minutes(cycles["timestamp"]), rolling_reject, marker="o")
+ax1.set_ylabel(f"Reject % (rolling {window})")
+ax1.set_ylim(0, 100)
+ax1.set_title("Rolling reject rate")
+
+# 2) time between completed cycles
+ax2.plot(minutes(cycles["timestamp"].iloc[1:]), cycle_gaps.values, marker="o")
+ax2.set_ylabel("Cycle time (s)")
+ax2.set_xlabel("Minutes since log start")
+ax2.set_title("Time between completed cycles")
+
+# shade fault periods on both charts (an open fault runs to the end of the log)
+intervals = list(zip(fault_starts, fault_ends))
+if len(faults) > len(faults_cleared):
+    intervals.append((faults["timestamp"].iloc[-1], t_end))
+for start, end in intervals:
+    for ax in (ax1, ax2):
+        ax.axvspan(minutes(start), minutes(end), color="red", alpha=0.2)
+
+plt.tight_layout()
+out_path = Path(__file__).parent.parent / "logs" / "metrics.png"
+plt.savefig(out_path, dpi=150)
+print(f"Saved chart to {out_path}")
