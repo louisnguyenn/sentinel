@@ -1,7 +1,9 @@
 import numpy as np
 import pandas as pd
+import sys
 
-df = pd.read_csv("logs/cycles.csv")
+path = sys.argv[1] if len(sys.argv) > 1 else "logs/cycles.csv"
+df = pd.read_csv(path)
 
 faults = df[df["event_type"] == "fault"].reset_index(drop=True)
 faults_cleared = df[df["event_type"] == "fault_cleared"].reset_index(drop=True)
