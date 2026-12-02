@@ -17,7 +17,7 @@ manufacturing, robotics, and automation systems — not a vision/ML demo with a 
 ![HMI Panel](assets/hmi_panel.png)
 
 ### Manufacturing Metrics
-![Metrics Chart](assets/metrics_trend.png)
+![Metrics Chart](assets/metrics.png)
 
 ### Terminal Output
 ![Terminal Output](assets/output.png)
