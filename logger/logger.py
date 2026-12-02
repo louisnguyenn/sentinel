@@ -52,7 +52,7 @@ try:
 
             if current_state != FAULT_STATE and previous_state == FAULT_STATE:
                 fault_code = registers[REG_ACTIVE_FAULT_CODE]
-                log_event("fault cleared", fault_code=fault_code, mode=mode)
+                log_event("fault_cleared", fault_code=fault_code, mode=mode)
 
         previous_cycle_count = current_cycle_count
         previous_state = current_state
